@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+
+        .galeria{
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 0 auto;
+            max-width: 80%;
+            flex-wrap: wrap;
+        }
+
+        .galeria div{
+            text-align: center;
+            border: 2px solid red;
+
+        }
+
+        img{
+            display: block;
+            margin: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="text-align: center;">Galeria de Imagenes</h1>
+
+    <div style="text-align: center; margin-bottom: 20px;">
+        <input type="text" id="imagenURL" placeholder="URL de la imagen">
+        <input type="text" id="pieFoto" placeholder="Pie de foto">
+        <button onclick="agregarImagen()">Agregar Imagen</button>
+    </div>
+    <div class="galeria" id="galeriaImagenes">
+        <div>
+            <img src="imgs/paisaje1.jpg" alt="Imagen1" width="300px" height="250px">
+            <p>pie de foto Imagen 1</p>
+        </div>
+        <div>
+            <img src="imgs/paisaje2.jpg" alt="Imagen2" width="300px" height="250px">
+            <p>pie de foto Imagen 2</p>
+        </div>
+        <div>
+            <img src="imgs/paisaje3.jpg" alt="Imagen3" width="300px" height="250px">
+            <p>pie de foto Imagen 3</p>
+        </div>
+        <div>
+            <img src="imgs/paisaje4.jpg" alt="Imagen4" width="300px" height="250px">
+            <p>pie de foto Imagen 4</p>
+        </div>
+    </div>
+    <script>
+        function agregarImagen(){
+            var url = document.getElementById("imagenURL").value;
+            var pie = document.getElementById("pieFoto").value;
+
+            if(url && pie){
+
+            var galeria = document.getElementById("galeriaImagenes");
+
+            var div = document.createElement("div");
+            var img = document.createElement("img");
+            console.log(img);
+            var p = document.createElement("p");
+
+            img.src=url;
+            img.width= 300;
+            img.height = 250;
+            img.alt = pie;
+            
+            p.textContent = pie;
+
+            div.appendChild(img);
+            div.appendChild(p);
+            galeria.appendChild(div);
+
+            inputURL.value = "";
+            inputPie.value = "";
+            } else alert("por favor ingresa una url y un pie");
+        }
+    </script>
+</body>
+</html>
